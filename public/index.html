@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Code Reviewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Code Reviewer</h1>
+      <p class="subtitle">AI-powered code review for readability, structure, maintainability &amp; efficiency</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <div class="form-group">
+          <label for="code">Paste your code</label>
+          <textarea id="code" rows="15" placeholder="// Paste your code here..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="provider">AI Provider</label>
+            <select id="provider">
+              <option value="anthropic">Claude (Anthropic)</option>
+              <option value="openai">GPT (OpenAI)</option>
+              <option value="gemini">Gemini (Google)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <input type="password" id="apiKey" placeholder="Enter your API key">
+          </div>
+        </div>
+
+        <button id="reviewBtn" type="button">Review Code</button>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <div id="scoreCard" class="score-card">
+          <div class="score-label">Overall Score</div>
+          <div id="scoreValue" class="score-value"></div>
+        </div>
+
+        <div id="categories" class="categories-grid"></div>
+      </section>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Analyzing your code...</p>
+      </div>
+
+      <div id="error" class="error-banner hidden"></div>
+    </main>
+
+    <footer>
+      <p>Your API key is sent securely to the selected provider and is never stored.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

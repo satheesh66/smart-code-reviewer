@@ -1,0 +1,19 @@
+{
+  "name": "smart-code-reviewer",
+  "version": "1.0.0",
+  "description": "AI-powered code reviewer for readability, structure, and maintainability",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "@anthropic-ai/sdk": "^0.82.0",
+    "openai": "^4.77.0",
+    "@google/genai": "^1.48.0"
+  }
+}
