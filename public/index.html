@@ -14,13 +14,36 @@
     </header>
 
     <main>
+      <div class="mode-tabs">
+        <button class="tab active" data-mode="pr">Review PR</button>
+        <button class="tab" data-mode="code">Paste Code</button>
+      </div>
+
       <section class="input-section">
-        <div class="form-group">
-          <label for="code">Paste your code</label>
-          <textarea id="code" rows="15" placeholder="// Paste your code here..."></textarea>
+        <!-- PR Mode Inputs -->
+        <div id="prInputs">
+          <div class="form-group">
+            <label for="prUrl">GitHub PR URL</label>
+            <input type="text" id="prUrl" placeholder="https://github.com/owner/repo/pull/123">
+          </div>
+          <div class="form-group">
+            <label for="githubToken">GitHub Token <span class="optional">(required for private repos)</span></label>
+            <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxx">
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="fullReview">
+              <span>Full review (50+ files — uses more tokens and time)</span>
+            </label>
+          </div>
         </div>
 
-        <div class="form-row">
+        <!-- Code Mode Inputs -->
+        <div id="codeInputs" class="hidden">
+          <div class="form-group">
+            <label for="code">Paste your code</label>
+            <textarea id="code" rows="15" placeholder="// Paste your code here..."></textarea>
+          </div>
           <div class="form-group">
             <label for="language">Language</label>
             <select id="language">
@@ -29,7 +52,10 @@
               <option value="python">Python</option>
             </select>
           </div>
+        </div>
 
+        <!-- Shared Inputs -->
+        <div class="form-row">
           <div class="form-group">
             <label for="provider">AI Provider</label>
             <select id="provider">
@@ -38,14 +64,24 @@
               <option value="gemini">Gemini (Google)</option>
             </select>
           </div>
-
           <div class="form-group">
             <label for="apiKey">API Key</label>
             <input type="password" id="apiKey" placeholder="Enter your API key">
           </div>
         </div>
 
-        <button id="reviewBtn" type="button">Review Code</button>
+        <button id="reviewBtn" type="button">Review PR</button>
+      </section>
+
+      <!-- PR Info (shown after fetch, before AI review) -->
+      <section id="prInfo" class="pr-info hidden">
+        <div class="pr-info-header">
+          <h2 id="prTitle"></h2>
+          <div class="pr-meta">
+            <span id="prFileCount"></span>
+            <span id="prCommitCount"></span>
+          </div>
+        </div>
       </section>
 
       <section id="results" class="results-section hidden">
@@ -54,19 +90,32 @@
           <div id="scoreValue" class="score-value"></div>
         </div>
 
+        <div id="summaryCard" class="summary-card hidden">
+          <div class="summary-label">Summary</div>
+          <p id="summaryText"></p>
+        </div>
+
+        <div id="verdictCard" class="verdict-card hidden">
+          <div class="verdict-label">Design Verdict</div>
+          <p id="verdictText"></p>
+        </div>
+
         <div id="categories" class="categories-grid"></div>
+
+        <!-- PR themed groups (used in PR mode) -->
+        <div id="themedGroups" class="categories-grid hidden"></div>
       </section>
 
       <div id="loading" class="loading hidden">
         <div class="spinner"></div>
-        <p>Analyzing your code...</p>
+        <p id="loadingText">Analyzing your code...</p>
       </div>
 
       <div id="error" class="error-banner hidden"></div>
     </main>
 
     <footer>
-      <p>Your API key is sent securely to the selected provider and is never stored.</p>
+      <p>Your API key and GitHub token are sent securely and are never stored.</p>
     </footer>
   </div>
 
